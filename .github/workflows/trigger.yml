@@ -1,0 +1,34 @@
+name: Daily Digest Trigger
+
+on:
+  schedule:
+    - cron: "0 6 * * *"  # 06:00 UTC daily
+  workflow_dispatch:
+    inputs:
+      target_date:
+        description: "Target date (YYYY-MM-DD); leave empty for today"
+        required: false
+        default: ""
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger webhook
+        env:
+          API_URL: ${{ secrets.API_URL }}
+          API_KEY: ${{ secrets.API_KEY }}
+          TARGET_DATE: ${{ github.event.inputs.target_date }}
+        run: |
+          if [ -z "$API_URL" ]; then
+            echo "API_URL secret is not set; skipping"
+            exit 0
+          fi
+          PAYLOAD='{}'
+          if [ -n "$TARGET_DATE" ]; then
+            PAYLOAD=$(printf '{"target_date":"%s"}' "$TARGET_DATE")
+          fi
+          curl -sSf -X POST "$API_URL/webhook/digest" \
+            -H "Authorization: Bearer $API_KEY" \
+            -H "Content-Type: application/json" \
+            -d "$PAYLOAD"

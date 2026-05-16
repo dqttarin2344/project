@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.installed.cfg
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project data
+backend/chroma_data/
+backend/digest.db
+backend/digest.db-journal
+backend/*.log
+backend/app.log
+
+# Frontend
+frontend/.streamlit/
+
+# Logs
+*.log
+logs/
+
+# Environment
+.env
+.env.local
+
+# Build / dist
+dist/
+build/
+*.tar.gz
+
+# Generated digests (keep dir, ignore content)
+digests/*.md
+!digests/.gitkeep
